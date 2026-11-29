@@ -24,3 +24,11 @@ photos/
 
 # Private creator brief (brief.txt in the repo is an empty template)
 brief.local.txt
+
+# Cron run logs
+logs/
+
+# Reference screenshots of other creators (private); keep the README
+references/*
+!references/README.md
+style_notes.txt

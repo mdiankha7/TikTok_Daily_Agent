@@ -47,10 +47,16 @@ def plan_posts(n):
         "caption": r["caption"],
     } for r in rows[-15:]]
 
+    system = SYSTEM + "\n\nCREATOR BRIEF:\n" + config.BRIEF_PATH.read_text()
+    notes = config.BASE / "style_notes.txt"
+    if notes.exists():
+        system += ("\n\nSTYLE NOTES (patterns learned from reference creators; the brief wins "
+                   "if they conflict, and never copy their captions):\n" + notes.read_text())
+
     msg = claude.messages.create(
         model=config.MODEL,
         max_tokens=4000,
-        system=SYSTEM + "\n\nCREATOR BRIEF:\n" + config.BRIEF_PATH.read_text(),
+        system=system,
         messages=[{"role": "user", "content": json.dumps({
             "today": datetime.now(timezone.utc).date().isoformat(),
             "n": n, "library": library, "recent_posts": recent,
