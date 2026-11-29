@@ -1,0 +1,23 @@
+# Secrets
+.env
+tiktok_tokens.json
+
+# Local data
+agent.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Separate GitHub Pages repo
+mdiankha7.github.io/
+
+# Personal photo library and media
+photos/
+*.mp4
+*.mov
