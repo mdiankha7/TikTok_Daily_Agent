@@ -21,3 +21,6 @@ mdiankha7.github.io/
 photos/
 *.mp4
 *.mov
+
+# Private creator brief (brief.txt in the repo is an empty template)
+brief.local.txt

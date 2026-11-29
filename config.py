@@ -8,7 +8,10 @@ load_dotenv(BASE / ".env")
 MODEL = "claude-sonnet-5-5"
 DB_PATH = BASE / "agent.db"
 TOKEN_PATH = BASE / "tiktok_tokens.json"
-BRIEF_PATH = BASE / "brief.txt"
+# Your private brief lives in brief.local.txt (git-ignored); brief.txt is the public template.
+BRIEF_PATH = BASE / "brief.local.txt"
+if not BRIEF_PATH.exists():
+    BRIEF_PATH = BASE / "brief.txt"
 
 TIKTOK_CLIENT_KEY = os.environ.get("TIKTOK_CLIENT_KEY", "")
 TIKTOK_CLIENT_SECRET = os.environ.get("TIKTOK_CLIENT_SECRET", "")

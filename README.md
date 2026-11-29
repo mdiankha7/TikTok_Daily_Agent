@@ -19,7 +19,7 @@ A personal tool that turns a local photo library into TikTok photo slideshows an
    - `ANTHROPIC_API_KEY` from console.anthropic.com
    - TikTok app keys from developers.tiktok.com. Add **Login Kit** and **Content Posting API** with the `user.info.basic` and `video.upload` scopes, and set the redirect URI.
    - Bucket credentials and its public URL. Verify that URL prefix in the TikTok Developer Portal under URL properties.
-3. Put your photos in `photos/` and edit `brief.txt` to describe your style.
+3. Put your photos in `photos/`. Fill in `brief.txt` to describe your style, or save it as `brief.local.txt` (git-ignored, and used first when it exists) to keep it private.
 4. Authorize your TikTok account once:
    ```
    .venv/bin/python auth_once.py
