@@ -1,7 +1,8 @@
-"""Entry point for cron: sync photos, plan N slideshows with Claude, send them as TikTok drafts."""
+"""Daily entry point: sync photos, plan N slideshows with Claude, send them as TikTok drafts."""
 import argparse
 import json
 import logging
+import socket
 import time
 from datetime import datetime, timezone
 
@@ -12,6 +13,22 @@ import tiktok
 
 STOP_CODES = {"spam_risk_too_many_pending_share", "spam_risk_too_many_posts",
               "spam_risk_user_banned_from_posting"}
+NETWORK_HOSTS = ("api.anthropic.com", "open.tiktokapis.com")
+
+
+def wait_for_network(log, timeout=600, interval=15):
+    """After the Mac wakes, Wi-Fi can take a while to reconnect; wait until the APIs resolve."""
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            for host in NETWORK_HOSTS:
+                socket.getaddrinfo(host, 443)
+            return
+        except OSError:
+            if time.monotonic() >= deadline:
+                raise SystemExit(f"No internet connection after {timeout // 60} minutes; giving up.")
+            log.info("No internet connection yet; retrying in %ds", interval)
+            time.sleep(interval)
 
 
 def main():
@@ -24,6 +41,7 @@ def main():
                         format="%(asctime)s %(levelname)s %(message)s")
     log = logging.getLogger("run")
 
+    wait_for_network(log)
     added = catalog.sync_new_photos()
     log.info("New photos catalogued: %d", added)
 

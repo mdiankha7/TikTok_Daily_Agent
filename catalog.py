@@ -36,8 +36,18 @@ def reply_text(msg):
 
 
 def parse_json(text):
-    text = text.strip()
-    return json.loads(text[text.find("{"): text.rfind("}") + 1])
+    """Return the first complete JSON object in a reply, ignoring any text before or after it."""
+    decoder = json.JSONDecoder()
+    start = text.find("{")
+    while start != -1:
+        try:
+            obj, _ = decoder.raw_decode(text, start)
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            pass
+        start = text.find("{", start + 1)
+    raise ValueError(f"No JSON object in Claude's reply: {text[:200]!r}")
 
 
 def describe(url):
